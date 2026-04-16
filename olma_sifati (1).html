@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Olma Sifati Bashorati</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green-50: #EAF3DE; --green-200: #97C459; --green-600: #3B6D11; --green-800: #27500A;
+    --red-50: #FCEBEB; --red-200: #F09595; --red-600: #A32D2D; --red-800: #791F1F;
+    --amber-50: #FAEEDA; --amber-400: #BA7517; --amber-600: #854F0B;
+    --gray-50: #F1EFE8; --gray-100: #D3D1C7; --gray-400: #888780; --gray-800: #444441;
+    --text-main: #2C2C2A; --text-muted: #5F5E5A;
+    --bg: #FDFDF8; --card-bg: #fff;
+    --border: rgba(50,50,40,0.12);
+    --radius: 16px; --radius-sm: 10px;
+    --shadow: 0 2px 20px rgba(60,80,30,0.08);
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text-main);
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  header {
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 1.5rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .logo {
+    width: 48px; height: 48px;
+    background: var(--green-50);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+  }
+
+  header h1 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--green-800);
+    line-height: 1.2;
+  }
+
+  header p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 2.5rem auto;
+    padding: 0 1.5rem;
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+    box-shadow: var(--shadow);
+  }
+
+  .card-title {
+    font-family: 'Fraunces', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--green-800);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .card-title::before {
+    content: '';
+    width: 4px; height: 20px;
+    background: var(--green-200);
+    border-radius: 2px;
+    display: inline-block;
+  }
+
+  .feature-row {
+    margin-bottom: 1.4rem;
+  }
+
+  .feature-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+
+  .feature-label {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--text-main);
+  }
+
+  .feature-sub {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  .feature-value {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--green-600);
+    background: var(--green-50);
+    padding: 2px 10px;
+    border-radius: 20px;
+    min-width: 52px;
+    text-align: center;
+  }
+
+  .slider-track {
+    position: relative;
+    height: 6px;
+    background: var(--gray-100);
+    border-radius: 3px;
+    margin-top: 4px;
+  }
+
+  .slider-fill {
+    position: absolute;
+    left: 0; top: 0; height: 100%;
+    background: linear-gradient(90deg, var(--green-200), var(--green-600));
+    border-radius: 3px;
+    transition: width 0.2s;
+    pointer-events: none;
+  }
+
+  input[type=range] {
+    -webkit-appearance: none;
+    width: 100%; height: 6px;
+    background: transparent;
+    position: relative;
+    z-index: 1;
+    cursor: pointer;
+    margin: 0;
+  }
+
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: #fff;
+    border: 2.5px solid var(--green-600);
+    box-shadow: 0 1px 6px rgba(60,100,20,0.18);
+    cursor: pointer;
+    transition: border-color 0.2s, transform 0.1s;
+  }
+
+  input[type=range]:hover::-webkit-slider-thumb {
+    transform: scale(1.15);
+  }
+
+  .size-input-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .size-input-wrap input[type=number] {
+    width: 90px;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    font-size: 0.9rem;
+    color: var(--text-main);
+    background: var(--bg);
+    transition: border-color 0.2s;
+  }
+
+  .size-input-wrap input[type=number]:focus {
+    outline: none;
+    border-color: var(--green-200);
+  }
+
+  .size-unit {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  .result-card {
+    position: sticky;
+    top: 2rem;
+  }
+
+  .result-visual {
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    margin: 0 auto 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.5s, box-shadow 0.5s;
+    font-size: 3rem;
+    position: relative;
+  }
+
+  .result-visual.good {
+    background: var(--green-50);
+    box-shadow: 0 0 0 8px rgba(97,196,89,0.12), 0 0 0 16px rgba(97,196,89,0.06);
+  }
+
+  .result-visual.bad {
+    background: var(--red-50);
+    box-shadow: 0 0 0 8px rgba(240,149,149,0.15), 0 0 0 16px rgba(240,149,149,0.07);
+  }
+
+  .result-label {
+    text-align: center;
+    font-family: 'Fraunces', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    transition: color 0.4s;
+    margin-bottom: 0.25rem;
+  }
+
+  .result-label.good { color: var(--green-800); }
+  .result-label.bad { color: var(--red-800); }
+
+  .result-desc {
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+  }
+
+  .prob-bar-wrap {
+    margin-bottom: 1rem;
+  }
+
+  .prob-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+
+  .prob-row span:last-child {
+    font-weight: 500;
+    color: var(--text-main);
+  }
+
+  .prob-bar-bg {
+    height: 8px;
+    background: var(--gray-50);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .prob-bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.5s cubic-bezier(.4,0,.2,1), background 0.4s;
+  }
+
+  .prob-bar-fill.good { background: var(--green-200); }
+  .prob-bar-fill.bad { background: var(--red-200); }
+
+  .score-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 1.25rem;
+  }
+
+  .score-item {
+    background: var(--gray-50);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    text-align: center;
+  }
+
+  .score-item .s-val {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-main);
+  }
+
+  .score-item .s-lbl {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  .predict-btn {
+    display: block;
+    width: 100%;
+    margin-top: 1.25rem;
+    padding: 14px;
+    background: var(--green-600);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+  }
+
+  .predict-btn:hover { background: var(--green-800); }
+  .predict-btn:active { transform: scale(0.98); }
+
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 1.25rem 0;
+  }
+
+  .history-section {
+    grid-column: 1 / -1;
+  }
+
+  .history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 1rem;
+  }
+
+  .history-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--bg);
+    font-size: 0.82rem;
+    animation: slideIn 0.3s ease;
+  }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .history-badge {
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: 500;
+    font-size: 0.75rem;
+    flex-shrink: 0;
+  }
+
+  .history-badge.good { background: var(--green-50); color: var(--green-800); }
+  .history-badge.bad { background: var(--red-50); color: var(--red-800); }
+
+  .history-props {
+    color: var(--text-muted);
+    flex: 1;
+  }
+
+  .history-prob {
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    flex-shrink: 0;
+  }
+
+  .clear-btn {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 6px;
+    transition: background 0.15s;
+    margin-left: auto;
+  }
+
+  .clear-btn:hover { background: var(--gray-50); }
+
+  .empty-history {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    padding: 1.5rem 0;
+  }
+
+  @media (max-width: 680px) {
+    .container { grid-template-columns: 1fr; }
+    .result-card { position: static; }
+    .history-section { grid-column: 1; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">🍎</div>
+  <div>
+    <h1>Olma Sifati Bashorati</h1>
+    <p>Machine Learning yordamida olma sifatini aniqlash</p>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- Left: Features -->
+  <div class="card">
+    <div class="card-title">Olma xususiyatlari</div>
+
+    <!-- Size -->
+    <div class="feature-row">
+      <div class="feature-header">
+        <div>
+          <div class="feature-label">O'lcham (Size)</div>
+          <div class="feature-sub">Olma diametri (sm)</div>
+        </div>
+        <div class="size-input-wrap">
+          <input type="number" id="size-num" min="0.1" max="10" step="0.1" value="5.0"/>
+          <span class="size-unit">sm</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Weight -->
+    <div class="feature-row">
+      <div class="feature-header">
+        <div>
+          <div class="feature-label">Og'irlik (Weight)</div>
+          <div class="feature-sub">Gramm hisobida</div>
+        </div>
+        <div class="size-input-wrap">
+          <input type="number" id="weight-num" min="50" max="400" step="5" value="150"/>
+          <span class="size-unit">g</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sweetness -->
+    <div class="feature-row">
+      <div class="feature-header">
+        <div class="feature-label">Shirinlik (Sweetness)</div>
+        <div class="feature-value" id="sweet-val">5.0</div>
+      </div>
+      <div class="slider-track">
+        <div class="slider-fill" id="sweet-fill" style="width:50%"></div>
+        <input type="range" min="0" max="10" step="0.1" value="5" id="sweet-sl"/>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-top:4px;">
+        <span style="font-size:0.7rem;color:var(--text-muted)">Achchiq</span>
+        <span style="font-size:0.7rem;color:var(--text-muted)">Shirin</span>
+      </div>
+    </div>
+
+    <!-- Crunchiness -->
+    <div class="feature-row">
+      <div class="feature-header">
+        <div class="feature-label">Qarsilldash (Crunchiness)</div>
+        <div class="feature-value" id="crunch-val">5.0</div>
+      </div>
+      <div class="slider-track">
+        <div class="slider-fill" id="crunch-fill" style="width:50%"></div>
+        <input type="range" min="0" max="10" step="0.1" value="5" id="crunch-sl"/>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-top:4px;">
+        <span style="font-size:0.7rem;color:var(--text-muted)">Yumshoq</span>
+        <span style="font-size:0.7rem;color:var(--text-muted)">Qattiq</span>
+      </div>
+    </div>
+
+    <!-- Juiciness -->
+    <div class="feature-row">
+      <div class="feature-header">
+        <div class="feature-label">Suvlilik (Juiciness)</div>
+        <div class="feature-value" id="juice-val">5.0</div>
+      </div>
+      <div class="slider-track">
+        <div class="slider-fill" id="juice-fill" style="width:50%"></div>
+        <input type="range" min="0" max="10" step="0.1" value="5" id="juice-sl"/>
+      </div>
+    </div>
+
+    <!-- Ripeness -->
+    <div class="feature-row">
+      <div class="feature-header">
+        <div class="feature-label">Yetilganlik (Ripeness)</div>
+        <div class="feature-value" id="ripe-val">5.0</div>
+      </div>
+      <div class="slider-track">
+        <div class="slider-fill" id="ripe-fill" style="width:50%"></div>
+        <input type="range" min="0" max="10" step="0.1" value="5" id="ripe-sl"/>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-top:4px;">
+        <span style="font-size:0.7rem;color:var(--text-muted)">Xom</span>
+        <span style="font-size:0.7rem;color:var(--text-muted)">Yetilgan</span>
+      </div>
+    </div>
+
+    <!-- Acidity -->
+    <div class="feature-row">
+      <div class="feature-header">
+        <div class="feature-label">Kislotalilik (Acidity)</div>
+        <div class="feature-value" id="acid-val">5.0</div>
+      </div>
+      <div class="slider-track">
+        <div class="slider-fill" id="acid-fill" style="width:50%"></div>
+        <input type="range" min="0" max="10" step="0.1" value="5" id="acid-sl"/>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-top:4px;">
+        <span style="font-size:0.7rem;color:var(--text-muted)">Past</span>
+        <span style="font-size:0.7rem;color:var(--text-muted)">Yuqori</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Right: Result -->
+  <div class="card result-card">
+    <div class="card-title">Natija</div>
+
+    <div class="result-visual good" id="result-visual">🍎</div>
+
+    <div class="result-label good" id="result-label">GOOD</div>
+    <div class="result-desc" id="result-desc">Olma sifatli!</div>
+
+    <div class="divider"></div>
+
+    <div class="prob-bar-wrap">
+      <div class="prob-row">
+        <span>Yaxshi ehtimoli</span>
+        <span id="good-pct">54%</span>
+      </div>
+      <div class="prob-bar-bg">
+        <div class="prob-bar-fill good" id="good-bar" style="width:54%"></div>
+      </div>
+    </div>
+
+    <div class="prob-bar-wrap">
+      <div class="prob-row">
+        <span>Yomon ehtimoli</span>
+        <span id="bad-pct">46%</span>
+      </div>
+      <div class="prob-bar-bg">
+        <div class="prob-bar-fill bad" id="bad-bar" style="width:46%"></div>
+      </div>
+    </div>
+
+    <div class="score-grid">
+      <div class="score-item">
+        <div class="s-val" id="score-display">6.2</div>
+        <div class="s-lbl">Umumiy ball</div>
+      </div>
+      <div class="score-item">
+        <div class="s-val" id="grade-display">B+</div>
+        <div class="s-lbl">Daraja</div>
+      </div>
+    </div>
+
+    <button class="predict-btn" onclick="saveHistory()">📋 Tarixga saqlash</button>
+  </div>
+
+  <!-- History -->
+  <div class="card history-section">
+    <div class="card-title" style="display:flex;align-items:center;justify-content:space-between;">
+      <span style="display:flex;align-items:center;gap:8px;">
+        <span style="width:4px;height:20px;background:var(--green-200);border-radius:2px;display:inline-block;"></span>
+        Tekshirish tarixi
+      </span>
+      <button class="clear-btn" onclick="clearHistory()">Tozalash</button>
+    </div>
+    <div class="history-list" id="history-list">
+      <div class="empty-history">Hali hech qanday tekshiruv yo'q. Yuqoridagi tugmani bosing!</div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const sliders = [
+  { sl: 'sweet-sl', fill: 'sweet-fill', val: 'sweet-val', max: 10 },
+  { sl: 'crunch-sl', fill: 'crunch-fill', val: 'crunch-val', max: 10 },
+  { sl: 'juice-sl', fill: 'juice-fill', val: 'juice-val', max: 10 },
+  { sl: 'ripe-sl', fill: 'ripe-fill', val: 'ripe-val', max: 10 },
+  { sl: 'acid-sl', fill: 'acid-fill', val: 'acid-val', max: 10 },
+];
+
+sliders.forEach(({ sl, fill, val, max }) => {
+  const slider = document.getElementById(sl);
+  const fillEl = document.getElementById(fill);
+  const valEl = document.getElementById(val);
+  const update = () => {
+    const v = parseFloat(slider.value);
+    fillEl.style.width = (v / max * 100) + '%';
+    valEl.textContent = v.toFixed(1);
+    predict();
+  };
+  slider.addEventListener('input', update);
+  update();
+});
+
+document.getElementById('size-num').addEventListener('input', predict);
+document.getElementById('weight-num').addEventListener('input', predict);
+
+function getValues() {
+  return {
+    size: parseFloat(document.getElementById('size-num').value) || 5,
+    weight: parseFloat(document.getElementById('weight-num').value) || 150,
+    sweet: parseFloat(document.getElementById('sweet-sl').value),
+    crunch: parseFloat(document.getElementById('crunch-sl').value),
+    juice: parseFloat(document.getElementById('juice-sl').value),
+    ripe: parseFloat(document.getElementById('ripe-sl').value),
+    acid: parseFloat(document.getElementById('acid-sl').value),
+  };
+}
+
+function computeScore(v) {
+  // Weighted scoring based on apple quality criteria
+  const sizeScore = Math.min(10, Math.max(0, (v.size - 0.5) / 9.5 * 10));
+  const weightScore = Math.min(10, Math.max(0, (v.weight - 50) / 350 * 10));
+  const acidPenalty = v.acid > 6 ? (v.acid - 6) * 0.5 : 0;
+
+  const score =
+    sizeScore * 0.10 +
+    weightScore * 0.10 +
+    v.sweet * 0.25 +
+    v.crunch * 0.20 +
+    v.juice * 0.20 +
+    v.ripe * 0.20 -
+    acidPenalty;
+
+  return Math.min(10, Math.max(0, score));
+}
+
+function sigmoid(x) {
+  return 1 / (1 + Math.exp(-x));
+}
+
+function predict() {
+  const v = getValues();
+  const score = computeScore(v);
+
+  // Convert score to probability using logistic-like function
+  const logit = (score - 5.5) * 0.9;
+  const goodProb = sigmoid(logit);
+  const badProb = 1 - goodProb;
+
+  const isGood = goodProb >= 0.5;
+  const goodPct = Math.round(goodProb * 100);
+  const badPct = 100 - goodPct;
+
+  // Update result visual
+  const visual = document.getElementById('result-visual');
+  const label = document.getElementById('result-label');
+  const desc = document.getElementById('result-desc');
+
+  visual.className = 'result-visual ' + (isGood ? 'good' : 'bad');
+  label.className = 'result-label ' + (isGood ? 'good' : 'bad');
+  label.textContent = isGood ? 'GOOD' : 'BAD';
+  visual.textContent = isGood ? '🍎' : '🍂';
+  desc.textContent = isGood ? 'Olma sifatli va sog\'lom!' : 'Olma sifatsiz yoki xom!';
+
+  document.getElementById('good-pct').textContent = goodPct + '%';
+  document.getElementById('bad-pct').textContent = badPct + '%';
+  document.getElementById('good-bar').style.width = goodPct + '%';
+  document.getElementById('bad-bar').style.width = badPct + '%';
+
+  const scoreRounded = score.toFixed(1);
+  document.getElementById('score-display').textContent = scoreRounded;
+
+  let grade;
+  if (score >= 9) grade = 'A+';
+  else if (score >= 8) grade = 'A';
+  else if (score >= 7) grade = 'B+';
+  else if (score >= 6) grade = 'B';
+  else if (score >= 5) grade = 'C+';
+  else if (score >= 4) grade = 'C';
+  else if (score >= 3) grade = 'D';
+  else grade = 'F';
+  document.getElementById('grade-display').textContent = grade;
+}
+
+let history = [];
+
+function saveHistory() {
+  const v = getValues();
+  const label = document.getElementById('result-label').textContent;
+  const goodPct = document.getElementById('good-pct').textContent;
+  const isGood = label === 'GOOD';
+
+  history.unshift({ v, label, goodPct, isGood, time: new Date() });
+  if (history.length > 10) history.pop();
+  renderHistory();
+}
+
+function renderHistory() {
+  const list = document.getElementById('history-list');
+  if (history.length === 0) {
+    list.innerHTML = '<div class="empty-history">Hali hech qanday tekshiruv yo\'q. Yuqoridagi tugmani bosing!</div>';
+    return;
+  }
+  list.innerHTML = history.map((h, i) => `
+    <div class="history-item">
+      <div class="history-badge ${h.isGood ? 'good' : 'bad'}">${h.label}</div>
+      <div class="history-props">
+        O'lcham: ${h.v.size}sm &bull; Og'irlik: ${h.v.weight}g &bull; 
+        Shirin: ${h.v.sweet} &bull; Qarsild: ${h.v.crunch} &bull;
+        Suvli: ${h.v.juice} &bull; Yetil: ${h.v.ripe} &bull; Kislota: ${h.v.acid}
+      </div>
+      <div class="history-prob">${h.goodPct}</div>
+    </div>
+  `).join('');
+}
+
+function clearHistory() {
+  history = [];
+  renderHistory();
+}
+
+predict();
+</script>
+</body>
+</html>
